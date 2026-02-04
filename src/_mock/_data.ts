@@ -48,31 +48,6 @@ export const _agents = [...Array(24)].map((_, index) => {
   }
 });
 
-// ----------------------------------------------------------------------
-export const _customers = [...Array(12)].map((_, index) => {
-
-  const fullname = _fullName(20 - index)
-  const location = _location(20 - index)
-  return {
-    id: _id(index),
-    name: fullname,
-    // company: _company(index),
-    firstName: fullname.split(' ')[0],
-    lastName: fullname.split(' ')[1],
-    email: _email(index),
-    mobile: _mobile(index),
-    phone: _mobile(12 - index),
-    city: location.split(',')[0],
-    state: location.split(',')[1],
-    country: location.split(',')[2],
-    hasItemInShoppingCart: index % 4 == 0 ? true : false,
-    avatarUrl: `/assets/images/customer/avatar-${index + 1}.png`,
-    membership: index % 4 ? 'vip' : 'standard',
-  }
-});
-
-// ----------------------------------------------------------------------
-
 export const _posts = [...Array(26)].map((_, index) => ({
   id: _id(index),
   title: _postTitles(index),

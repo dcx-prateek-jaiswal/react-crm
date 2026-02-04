@@ -10,10 +10,8 @@ import { BlogView } from './pages/BlogView';
 import { NotFoundView } from './pages/NotFoundView';
 import { HelmetProvider } from 'react-helmet-async';
 import { AgentView } from './pages/AgentView';
-import { CustomerView } from './pages/CustomerView';
 import AgentForm , { agentLoader  }from './pages/AgentForm';
 import SignInView from './pages/SignInView';
-import CustomerForm , { customerLoader  } from './pages/CustomerForm';
 import OrderForm , {orderLoader} from './pages/OrderForm';
 
 
@@ -38,10 +36,6 @@ const router = createBrowserRouter([
             Component: ProductsView,
           },
           {
-            path: 'customers',
-            Component: CustomerView,
-          },
-          {
             path: 'blogs',
             Component: BlogView,
           },
@@ -57,16 +51,6 @@ const router = createBrowserRouter([
             path: 'edit-agent/:id',
             Component: AgentForm,
             loader: agentLoader
-
-          },
-          {
-            path: 'customer-form',
-            Component: CustomerForm,
-          },
-          {
-            path: 'edit-customer/:id',
-            Component: CustomerForm,
-            loader: customerLoader
 
           },
           {
