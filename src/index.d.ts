@@ -50,3 +50,24 @@ declare type Order = {
   billingAddress?: string;
 };
 
+declare type CustomerMembership = 'vip' | 'standard';
+
+declare type Customer = {
+  id: string;
+  name: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  mobile: string;
+  phone: string;
+  billingAddress: string;
+  shippingAddress: string;
+  city: string;
+  state: string;
+  country: string;
+  avatarUrl: string;
+  hasItemInShoppingCart: boolean;
+  membership: CustomerMembership;
+  credit: string;
+};
+

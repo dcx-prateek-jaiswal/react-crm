@@ -58,7 +58,7 @@ export function getComparator<Key extends keyof any>(
 // ----------------------------------------------------------------------
 
 type ApplyFilterProps = {
-  inputData: Agent[] | Order[]; // Array<UserProps| OrderProps >;
+  inputData: Agent[] | Order[] | Customer[]; // Array<UserProps| OrderProps | CustomerProps>;
   filterName: string;
   comparator: (a: any, b: any) => number;
 };

@@ -135,6 +135,39 @@ export const _orders = [...Array(24)].map((_, index) => {
 });
 
 // ----------------------------------------------------------------------
+// Customers seed data (12 items)
+// Matches CUSTOMERS_FEATURE_REQUIREMENTS.md expectations.
+
+export const _customers = [...Array(12)].map((_, index) => {
+  const fullName = _fullName(20 - index);
+  const [cityRaw, stateRaw, countryRaw] = _location(20 - index).split(',');
+  const city = (cityRaw || '').trim();
+  const state = (stateRaw || '').trim();
+  const country = (countryRaw || '').trim();
+
+  const address = _address();
+
+  return {
+    id: _id(index),
+    name: fullName,
+    firstName: fullName.split(' ')[0] || '',
+    lastName: fullName.split(' ').slice(1).join(' ') || '',
+    email: _email(index),
+    mobile: _mobile(index),
+    phone: _mobile(12 - index),
+    billingAddress: address,
+    shippingAddress: address,
+    city,
+    state,
+    country,
+    avatarUrl: `/assets/images/customer/avatar-${index + 1}.png`,
+    hasItemInShoppingCart: index % 4 === 0,
+    membership: index % 4 ? 'vip' : 'standard',
+    credit: String(_price(index) ?? ''),
+  };
+});
+
+// ----------------------------------------------------------------------
 
 export const _langs = [
   {
