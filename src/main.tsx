@@ -13,6 +13,8 @@ import { AgentView } from './pages/AgentView';
 import AgentForm , { agentLoader  }from './pages/AgentForm';
 import SignInView from './pages/SignInView';
 import OrderForm , {orderLoader} from './pages/OrderForm';
+import { CustomerView } from './pages/CustomerView';
+import CustomerForm, { customerLoader } from './pages/CustomerForm';
 
 
 const router = createBrowserRouter([
@@ -62,6 +64,19 @@ const router = createBrowserRouter([
             Component: OrderForm,
             loader: orderLoader
 
+          },
+          {
+            path: 'customers',
+            Component: CustomerView,
+          },
+          {
+            path: 'customer-form',
+            Component: CustomerForm,
+          },
+          {
+            path: 'edit-customer/:id',
+            Component: CustomerForm,
+            loader: customerLoader
           },         
           {
             path: '*',
