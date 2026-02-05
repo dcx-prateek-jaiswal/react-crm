@@ -4,6 +4,7 @@ import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
 import PeopleAltIcon from '@mui/icons-material/PeopleAlt';
 import Inventory2Icon from '@mui/icons-material/Inventory2';
 import NewspaperIcon from '@mui/icons-material/Newspaper';
+import ContactsIcon from '@mui/icons-material/Contacts';
 import { Outlet, useNavigate } from 'react-router-dom';
 import { AppProvider } from '@toolpad/core/react-router-dom';
 import { createTheme } from '@mui/material/styles';
@@ -13,6 +14,7 @@ import { SessionContext } from './SessionContext';
 import * as agentService from "./services/agentService";
 import * as productService from "./services/productService";
 import * as orderService from "./services/orderService";
+import * as customerService from "./services/customerService";
 
 const NAVIGATION: Navigation = [
   {
@@ -52,6 +54,11 @@ const NAVIGATION: Navigation = [
     segment: 'agents',
     title: 'Agents',
     icon: <PeopleAltIcon />,
+  },
+  {
+    segment: 'customers',
+    title: 'Customers',
+    icon: <ContactsIcon />,
   }
 ];
 const logo = <img src={logoMidPng} className="logo" alt="" />
@@ -79,6 +86,7 @@ const theme = createTheme({
 agentService.init();
 productService.init();
 orderService.init();
+customerService.init();
 
 
 export default function App() {
