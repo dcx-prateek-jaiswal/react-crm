@@ -233,3 +233,28 @@ export const _notifications = [
 //   throw new Error('Function not implemented.');
 // }
 
+export const _customers = [...Array(12)].map((_, index) => {
+  const fullname = _fullName(20 - index);
+  const location = _location(20 - index);
+  const locationParts = location.split(',');
+  
+  return {
+    id: _id(index),
+    name: fullname,
+    firstName: fullname.split(' ')[0],
+    lastName: fullname.split(' ')[1] || '',
+    email: _email(index),
+    mobile: _mobile(index),
+    phone: _mobile(12 - index),
+    city: locationParts[0] || '',
+    state: locationParts[1] || '',
+    country: locationParts[2] || '',
+    billingAddress: '',
+    shippingAddress: '',
+    hasItemInShoppingCart: index % 4 == 0,
+    avatarUrl: `/assets/images/customer/avatar-${index + 1}.png`,
+    membership: index % 4 ? 'vip' : 'standard',
+    credit: ''
+  };
+});
+
